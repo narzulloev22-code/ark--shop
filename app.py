@@ -361,6 +361,18 @@ def init_db():
         print("✅ База данных готова!")
         print("👤 Логин: admin | Пароль: admin123")
 
+@app.route('/admin/orders')
+@admin_required
+def admin_orders():
+    user = get_current_user()
+    type_filter = request.args.get('type', 'all')
+    if type_filter == 'buy_item':
+        orders = Transaction.query.filter_by(type='buy_item').order_by(Transaction.created_at.desc()).all()
+    elif type_filter == 'buy_diamonds':
+        orders = Transaction.query.filter_by(type='buy_diamonds').order_by(Transaction.created_at.desc()).all()
+    else:
+        orders = Transaction.query.order_by(Transaction.created_at.desc()).all()
+    return render_template('admin/orders.html', user=user, orders=orders, type_filter=type_filter)
 if __name__ == '__main__':
     init_db()
     app.run(debug=True, host='0.0.0.0', port=5000)
