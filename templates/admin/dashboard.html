@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Панель Админа — ARK Shop{% endblock %}
+{% block content %}
+<main>
+    <h1 class="page-title">⚙️ Панель администратора</h1>
+    <div class="grid-3" style="margin-bottom:2rem;">
+        <div class="stat-card">
+            <div class="stat-num">{{ users_count }}</div>
+            <div class="stat-label">👥 Игроков</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">{{ items_count }}</div>
+            <div class="stat-label">📦 Товаров</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">{{ transactions_count }}</div>
+            <div class="stat-label">💳 Транзакций</div>
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;">
+        <a href="{{ url_for('admin_items') }}" class="card" style="text-decoration:none;display:flex;align-items:center;gap:1rem;">
+            <div style="font-size:2rem;">📦</div>
+            <div>
+                <div style="font-weight:700;">Управление товарами</div>
+                <div style="color:#6b7a99;font-size:0.85rem;">Добавить, убрать, изменить</div>
+            </div>
+        </a>
+        <a href="{{ url_for('admin_users') }}" class="card" style="text-decoration:none;display:flex;align-items:center;gap:1rem;">
+            <div style="font-size:2rem;">👥</div>
+            <div>
+                <div style="font-weight:700;">Управление игроками</div>
+                <div style="color:#6b7a99;font-size:0.85rem;">Балансы, выдача алмазов</div>
+            </div>
+        </a>
+        <a href="{{ url_for('admin_packages') }}" class="card" style="text-decoration:none;display:flex;align-items:center;gap:1rem;">
+            <div style="font-size:2rem;">💎</div>
+            <div>
+                <div style="font-weight:700;">Пакеты алмазов</div>
+                <div style="color:#6b7a99;font-size:0.85rem;">Настроить цены и пакеты</div>
+            </div>
+        </a>
+        <a href="{{ url_for('shop') }}" class="card" style="text-decoration:none;display:flex;align-items:center;gap:1rem;">
+            <div style="font-size:2rem;">🛒</div>
+            <div>
+                <div style="font-weight:700;">Посмотреть магазин</div>
+                <div style="color:#6b7a99;font-size:0.85rem;">Глазами покупателя</div>
+            </div>
+        </a>
+    </div>
+
+    <div class="card">
+        <h3 style="font-family:'Rajdhani',sans-serif;margin-bottom:1rem;">Последние операции</h3>
+        <table>
+            <thead><tr><th>Время</th><th>Игрок</th><th>Описание</th><th>Сумма</th></tr></thead>
+            <tbody>
+                {% for t in recent_transactions %}
+                <tr>
+                    <td style="color:#6b7a99;font-size:0.8rem;">{{ t.created_at.strftime('%d.%m %H:%M') }}</td>
+                    <td>{{ t.user.game_nick }}</td>
+                    <td>{{ t.description }}</td>
+                    <td style="color:{% if t.type == 'buy_diamonds' %}#00e676{% else %}#ff3b5c{% endif %};font-weight:600;">
+                        {% if t.type == 'buy_diamonds' %}+{% else %}-{% endif %}{{ t.amount }} 💎
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+{% endblock %}

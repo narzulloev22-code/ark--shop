@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — ARK Shop{% endblock %}
+{% block content %}
+<main style="max-width:420px;">
+    <h1 class="page-title">Создать аккаунт</h1>
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label>Логин (для сайта)</label>
+                <input type="text" name="username" placeholder="придумай логин" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" name="password" placeholder="придумай пароль" required>
+            </div>
+            <div class="form-group">
+                <label>Ник в ARK (для выдачи товаров)</label>
+                <input type="text" name="game_nick" placeholder="твой ник в игре" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:0.7rem;font-size:1rem;">Создать аккаунт</button>
+        </form>
+        <p style="text-align:center;margin-top:1rem;color:#6b7a99;font-size:0.9rem;">
+            Уже есть аккаунт? <a href="{{ url_for('login') }}" style="color:#00d4ff;">Войти</a>
+        </p>
+    </div>
+</main>
+{% endblock %}

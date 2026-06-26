@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ARK Shop{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0c10;
+            --surface: #111520;
+            --surface2: #181e2e;
+            --border: #1e2a42;
+            --accent: #00d4ff;
+            --accent2: #7b4fff;
+            --diamond: #00eeff;
+            --gold: #ffd700;
+            --danger: #ff3b5c;
+            --success: #00e676;
+            --text: #e8eaf6;
+            --muted: #6b7a99;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        /* ── NAVBAR ── */
+        nav {
+            background: rgba(17,21,32,0.95);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+        .nav-logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .nav-logo span { color: var(--accent2); }
+        .nav-links { display: flex; gap: 0.5rem; align-items: center; }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); background: var(--border); }
+        .nav-links a.active { color: var(--accent); }
+        .nav-balance {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.4rem 1rem;
+            font-weight: 600;
+            color: var(--diamond);
+            font-size: 0.95rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+        }
+        .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-success { background: var(--success); color: #000; }
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+        /* ── ALERTS ── */
+        .alerts { padding: 0.5rem 2rem; }
+        .alert {
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .alert-success { background: rgba(0,230,118,0.12); border: 1px solid var(--success); color: var(--success); }
+        .alert-error { background: rgba(255,59,92,0.12); border: 1px solid var(--danger); color: var(--danger); }
+        /* ── MAIN ── */
+        main { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+        .page-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+        /* ── CARDS ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+        /* ── ITEM CARD ── */
+        .item-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .item-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .item-img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background: var(--surface2);
+            padding: 1.5rem;
+        }
+        .item-body { padding: 1rem; }
+        .item-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+        .item-desc { color: var(--muted); font-size: 0.82rem; margin-bottom: 0.8rem; min-height: 2rem; }
+        .item-footer { display: flex; align-items: center; justify-content: space-between; }
+        .item-price { color: var(--diamond); font-weight: 700; font-size: 1.1rem; }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .badge-cat { background: rgba(123,79,255,0.18); color: var(--accent2); }
+        /* ── TABLE ── */
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { text-align: left; padding: 0.7rem 1rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+        td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); }
+        tr:last-child td { border-bottom: none; }
+        /* ── FORMS ── */
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.4rem; }
+        input, textarea, select {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+        /* ── STAT CARDS ── */
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{{ url_for('index') }}" class="nav-logo">ARK<span>◆</span>SHOP</a>
+    <div class="nav-links">
+        <a href="{{ url_for('shop') }}">🛒 Магазин</a>
+        <a href="{{ url_for('diamonds') }}">💎 Алмазы</a>
+        {% if user %}
+            {% if user.is_admin %}
+            <a href="{{ url_for('admin') }}">⚙️ Админ</a>
+            {% endif %}
+            <a href="{{ url_for('profile') }}">👤 Профиль</a>
+            <span class="nav-balance">💎 {{ user.diamonds }}</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-ghost">Выйти</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-ghost">Войти</a>
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Регистрация</a>
+        {% endif %}
+    </div>
+</nav>
+{% if get_flashed_messages() %}
+<div class="alerts">
+    {% for cat, msg in get_flashed_messages(with_categories=True) %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+{% block content %}{% endblock %}
+</body>
+</html>

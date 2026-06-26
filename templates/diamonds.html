@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Купить алмазы — ARK Shop{% endblock %}
+{% block content %}
+<main>
+    <h1 class="page-title">💎 Купить алмазы</h1>
+    <p style="color:#6b7a99;margin-bottom:2rem;">Алмазы — валюта нашего сервера. Трать их в магазине на любые товары!</p>
+
+    <div class="grid-4">
+        {% for pkg in packages %}
+        <div class="card" style="text-align:center;border-color:{% if pkg.bonus > 0 %}#7b4fff{% else %}#1e2a42{% endif %}; position:relative;">
+            {% if pkg.bonus > 0 %}
+            <div style="position:absolute;top:-10px;right:1rem;background:#7b4fff;color:#fff;padding:0.2rem 0.7rem;border-radius:999px;font-size:0.75rem;font-weight:700;">БОНУС</div>
+            {% endif %}
+            <div style="font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;">{{ pkg.name }}</div>
+            <div style="font-size:2.8rem;font-weight:700;color:#00eeff;line-height:1;">💎</div>
+            <div style="font-size:1.8rem;font-weight:700;color:#00eeff;margin-bottom:0.2rem;">{{ pkg.diamonds }}</div>
+            {% if pkg.bonus > 0 %}
+            <div style="color:#ffd700;font-size:0.85rem;margin-bottom:0.5rem;">+ {{ pkg.bonus }} бонусных 💎</div>
+            {% endif %}
+            <div style="color:#6b7a99;font-size:0.85rem;margin-bottom:1rem;">Итого: <strong style="color:#e8eaf6;">{{ pkg.diamonds + pkg.bonus }} 💎</strong></div>
+            <div style="font-size:1.6rem;font-weight:700;margin-bottom:1rem;color:#e8eaf6;">{{ pkg.price_rub }} ₽</div>
+            {% if user %}
+            <form method="POST" action="{{ url_for('buy_diamonds', pkg_id=pkg.id) }}">
+                <button type="submit" class="btn btn-primary" style="width:100%;padding:0.7rem;">Купить</button>
+            </form>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary" style="display:block;padding:0.7rem;">Войти для покупки</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card" style="margin-top:2rem;max-width:600px;">
+        <h3 style="margin-bottom:0.8rem;font-family:'Rajdhani',sans-serif;">ℹ️ Как это работает?</h3>
+        <ol style="color:#6b7a99;padding-left:1.2rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9rem;">
+            <li>Выбери пакет алмазов и оплати</li>
+            <li>Алмазы мгновенно появятся на твоём аккаунте</li>
+            <li>Зайди в магазин и купи нужный товар</li>
+            <li>Товар будет выдан в игре по твоему нику: <strong style="color:#00d4ff;">{% if user %}{{ user.game_nick }}{% else %}(нужен аккаунт){% endif %}</strong></li>
+        </ol>
+    </div>
+</main>
+{% endblock %}

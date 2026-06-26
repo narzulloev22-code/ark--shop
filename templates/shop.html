@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Магазин — ARK Shop{% endblock %}
+{% block content %}
+<main>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+        <h1 class="page-title" style="margin:0;">🛒 Магазин</h1>
+        {% if user %}
+        <div class="nav-balance" style="font-size:1.1rem;">💎 {{ user.diamonds }} алмазов</div>
+        {% endif %}
+    </div>
+
+    <!-- Фильтр по категориям -->
+    <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+        <a href="{{ url_for('shop') }}" class="btn {% if current_category == 'all' %}btn-primary{% else %}btn-ghost{% endif %}">Всё</a>
+        {% for cat in categories %}
+        <a href="{{ url_for('shop', category=cat) }}" class="btn {% if current_category == cat %}btn-primary{% else %}btn-ghost{% endif %}">{{ cat }}</a>
+        {% endfor %}
+    </div>
+
+    {% if items %}
+    <div class="grid-3">
+        {% for item in items %}
+        <div class="item-card">
+            {% if item.image_url %}
+            <img src="{{ item.image_url }}" class="item-img" alt="{{ item.name }}">
+            {% else %}
+            <div class="item-img" style="display:flex;align-items:center;justify-content:center;font-size:3rem;">📦</div>
+            {% endif %}
+            <div class="item-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">
+                    <span class="item-name">{{ item.name }}</span>
+                    <span class="badge badge-cat">{{ item.category }}</span>
+                </div>
+                <p class="item-desc">{{ item.description }}</p>
+                <div class="item-footer">
+                    <span class="item-price">💎 {{ item.price }}</span>
+                    {% if user %}
+                        {% if user.diamonds >= item.price %}
+                        <form method="POST" action="{{ url_for('buy_item', item_id=item.id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-primary" style="padding:0.35rem 0.9rem;font-size:0.82rem;">Купить</button>
+                        </form>
+                        {% else %}
+                        <span style="color:#ff3b5c;font-size:0.8rem;">Мало 💎</span>
+                        {% endif %}
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-ghost" style="padding:0.35rem 0.9rem;font-size:0.82rem;">Войти</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem;color:#6b7a99;">
+        <div style="font-size:3rem;margin-bottom:1rem;">📦</div>
+        <p>Товаров в этой категории нет</p>
+    </div>
+    {% endif %}
+</main>
+{% endblock %}

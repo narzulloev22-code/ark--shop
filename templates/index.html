@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}ARK Shop — Главная{% endblock %}
+{% block content %}
+<div style="background: linear-gradient(135deg, #0a0c10 0%, #111a2e 50%, #0a0c10 100%); border-bottom: 1px solid #1e2a42; padding: 4rem 2rem; text-align: center; position: relative; overflow: hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 65%);pointer-events:none;"></div>
+    <div style="font-family:'Rajdhani',sans-serif; font-size:3.5rem; font-weight:700; line-height:1; margin-bottom:1rem;">
+        <span style="color:#00d4ff;">ARK</span><span style="color:#7b4fff;">◆</span><span style="color:#e8eaf6;">SHOP</span>
+    </div>
+    <p style="color:#6b7a99; font-size:1.1rem; max-width:500px; margin:0 auto 2rem;">
+        Официальный магазин сервера. Покупай алмазы и трать на лучшие товары!
+    </p>
+    {% if not user %}
+    <div style="display:flex;gap:1rem;justify-content:center;">
+        <a href="{{ url_for('register') }}" class="btn btn-primary" style="font-size:1rem;padding:0.7rem 2rem;">Начать играть</a>
+        <a href="{{ url_for('shop') }}" class="btn btn-ghost" style="font-size:1rem;padding:0.7rem 2rem;">Смотреть товары</a>
+    </div>
+    {% else %}
+    <a href="{{ url_for('shop') }}" class="btn btn-primary" style="font-size:1rem;padding:0.7rem 2rem;">Открыть магазин</a>
+    {% endif %}
+</div>
+
+<main>
+    <h2 class="page-title" style="margin-bottom:0.5rem;">🔥 Популярные товары</h2>
+    <p style="color:#6b7a99;margin-bottom:1.5rem;">Самые покупаемые вещи на сервере</p>
+    <div class="grid-3" style="margin-bottom:3rem;">
+        {% for item in items %}
+        <div class="item-card">
+            {% if item.image_url %}
+            <img src="{{ item.image_url }}" class="item-img" alt="{{ item.name }}">
+            {% else %}
+            <div class="item-img" style="display:flex;align-items:center;justify-content:center;font-size:3rem;">📦</div>
+            {% endif %}
+            <div class="item-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">
+                    <span class="item-name">{{ item.name }}</span>
+                    <span class="badge badge-cat">{{ item.category }}</span>
+                </div>
+                <p class="item-desc">{{ item.description }}</p>
+                <div class="item-footer">
+                    <span class="item-price">💎 {{ item.price }}</span>
+                    <a href="{{ url_for('shop') }}" class="btn btn-primary" style="padding:0.35rem 0.9rem;font-size:0.82rem;">Купить</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2 class="page-title" style="margin-bottom:0.5rem;">💎 Пакеты алмазов</h2>
+    <p style="color:#6b7a99;margin-bottom:1.5rem;">Выбери подходящий пакет и получи алмазы мгновенно</p>
+    <div class="grid-4">
+        {% for pkg in packages %}
+        <div class="card" style="text-align:center;border-color:{% if pkg.bonus > 0 %}#7b4fff{% else %}#1e2a42{% endif %};">
+            <div style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:0.3rem;">{{ pkg.name }}</div>
+            <div style="font-size:2rem;font-weight:700;color:#00eeff;">💎 {{ pkg.diamonds }}</div>
+            {% if pkg.bonus > 0 %}
+            <div style="color:#ffd700;font-size:0.85rem;margin-top:0.2rem;">+ бонус {{ pkg.bonus }} 💎</div>
+            {% endif %}
+            <div style="font-size:1.4rem;font-weight:700;margin:0.8rem 0;color:#e8eaf6;">{{ pkg.price_rub }} ₽</div>
+            <a href="{{ url_for('diamonds') }}" class="btn btn-primary" style="width:100%;">Купить</a>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Профиль — ARK Shop{% endblock %}
+{% block content %}
+<main>
+    <h1 class="page-title">👤 Профиль</h1>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:start;">
+        <!-- Карточка профиля -->
+        <div class="card">
+            <div style="text-align:center;margin-bottom:1.5rem;">
+                <div style="width:80px;height:80px;background:linear-gradient(135deg,#00d4ff,#7b4fff);border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🦖</div>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;">{{ user.username }}</div>
+                <div style="color:#6b7a99;font-size:0.85rem;">{{ user.game_nick }}</div>
+                {% if user.is_admin %}
+                <span class="badge" style="background:rgba(255,215,0,0.15);color:#ffd700;margin-top:0.5rem;">👑 Администратор</span>
+                {% endif %}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.8rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="color:#6b7a99;font-size:0.9rem;">Баланс</span>
+                    <span style="color:#00eeff;font-weight:700;font-size:1.2rem;">💎 {{ user.diamonds }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="color:#6b7a99;font-size:0.9rem;">Аккаунт с</span>
+                    <span style="font-size:0.85rem;">{{ user.created_at.strftime('%d.%m.%Y') }}</span>
+                </div>
+            </div>
+            <a href="{{ url_for('diamonds') }}" class="btn btn-primary" style="display:block;text-align:center;margin-top:1.2rem;padding:0.6rem;">+ Пополнить</a>
+        </div>
+
+        <!-- История транзакций -->
+        <div class="card">
+            <h3 style="font-family:'Rajdhani',sans-serif;font-size:1.2rem;margin-bottom:1rem;">История операций</h3>
+            {% if transactions %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Описание</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in transactions %}
+                    <tr>
+                        <td style="color:#6b7a99;font-size:0.8rem;">{{ t.created_at.strftime('%d.%m %H:%M') }}</td>
+                        <td>{{ t.description }}</td>
+                        <td style="color:{% if t.type == 'buy_diamonds' %}#00e676{% else %}#ff3b5c{% endif %};font-weight:600;">
+                            {% if t.type == 'buy_diamonds' %}+{% else %}-{% endif %}{{ t.amount }} 💎
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color:#6b7a99;text-align:center;padding:2rem;">Операций пока нет</p>
+            {% endif %}
+        </div>
+    </div>
+</main>
+{% endblock %}
